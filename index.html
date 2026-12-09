@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PRESEN</title>
+<meta name="theme-color" content="#09090F">
+<meta name="application-name" content="PRESEN">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PRESEN">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="claude:search" content="PRESEN is a mobile-first attendance tracker for university students. Build a weekly timetable, mark classes present, absent or cancelled, manage holidays, and see how many classes you can still miss. Dark purple glassmorphism look, like an AI assistant app.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#09090F;--c:#171622;--v:#965CFF;--r:#DC143C;--l:#C5AEFF;--t:#F5F3FA;--m:#9290A3;--g:#5FD38D;--a:#E0A94A;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 60% at 50% -10%,#3b2370 0,#1a1030 40%,var(--bg) 75%) fixed;color:var(--t);font:300 15px/1.45 "Helvetica Neue",Inter,Helvetica,Arial,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:14px 16px 110px}
+h1{font-size:28px;line-height:1.15;margin:10px 0 14px;font-weight:600}h3{margin:18px 0 8px;font-size:15px;color:var(--l);font-weight:600}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(197,174,255,.15);border-radius:20px;padding:14px;margin-bottom:10px;backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.m{color:var(--m);font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.chip{flex:none;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--t);font:inherit;cursor:pointer}
+.chip.on,.btn{background:linear-gradient(135deg,#b48aff,#8a4dff);border:0;color:#fff}.btn{padding:10px 18px;border-radius:99px;font:inherit;cursor:pointer;transition:transform .1s}.btn:active,.chip:active{transform:scale(.96)}
+.btn.g{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}.btn.s{padding:6px 12px;font-size:13px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 4px;position:relative}.bar i{display:block;height:100%;border-radius:9px}
+.big{font-size:44px;font-weight:600}.tag{font-size:12px;padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.08)}
+.st{display:flex;gap:6px;margin-top:8px}.st button{flex:1;padding:8px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--t);font:inherit;cursor:pointer}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;padding:7px;border-radius:99px;background:rgba(20,16,34,.8);border:1px solid rgba(197,174,255,.25);backdrop-filter:blur(18px);z-index:5}
+nav button{border:0;color:var(--t);background:rgba(255,255,255,.06);height:44px;min-width:44px;border-radius:99px;font:inherit;cursor:pointer;padding:0 12px}nav button.on{background:linear-gradient(135deg,#b48aff,#8a4dff);padding:0 18px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--t);border-radius:12px;padding:10px;font:inherit;margin:4px 0 10px}
+#sh[hidden]{display:none}#sh{position:fixed;inset:0;background:rgba(5,3,12,.7);display:flex;align-items:flex-end;justify-content:center;z-index:9}#sh>div{width:100%;max-width:560px;max-height:85%;overflow:auto;background:#1a1530;border-radius:24px 24px 0 0;padding:18px 18px 28px;border:1px solid rgba(197,174,255,.2)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal div{padding:6px 0;border-radius:12px;min-height:46px;font-size:13px;cursor:pointer}.cal .h{min-height:0;color:var(--m);cursor:default}.cal .today{outline:1px solid var(--v)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin:1px}
+.card{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(10,8,22,.65));border:1px solid rgba(255,255,255,.1)}
+.card::after{content:"";position:absolute;right:-30px;bottom:-55px;width:190px;height:120px;background:radial-gradient(closest-side,var(--gc,#965CFF),transparent);opacity:.5;filter:blur(16px);pointer-events:none}
+.card>*{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:13px;color:#fff;border:1px solid var(--pc,#965CFF);background:linear-gradient(135deg,color-mix(in srgb,var(--pc,#965CFF) 30%,transparent),rgba(0,0,0,.3))}
+.btn{background:linear-gradient(135deg,rgba(150,92,255,.35),rgba(150,92,255,.1));border:1px solid rgba(197,174,255,.55);color:#EDE4FF;box-shadow:0 0 20px rgba(150,92,255,.35),inset 0 0 14px rgba(197,174,255,.12)}
+.btn.g{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);box-shadow:none}
+.chip.on{background:rgba(150,92,255,.3);border:1px solid #C5AEFF;box-shadow:0 0 16px rgba(150,92,255,.45)}
+.st button{border-radius:99px;font-size:13px;padding:8px 4px;border:1px solid var(--pc,#965CFF);background:linear-gradient(135deg,color-mix(in srgb,var(--pc,#965CFF) 30%,transparent),rgba(0,0,0,.3))}
+.st button:nth-child(1){--pc:#5FD38D}.st button:nth-child(2){--pc:#DC143C}.st button:nth-child(3){--pc:#E0A94A}.st button:nth-child(4){--pc:#8d8aa8;flex:0 0 44px}
+h1{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:21px;letter-spacing:-.3px;line-height:1.1;color:#EFE6FF}
+.big{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:125%;font-weight:800;color:#fff}
+h3{font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-top:1px solid rgba(197,174,255,.18);padding-top:12px}
+#sh h3{border:0;padding:0;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:16px;letter-spacing:0;text-transform:none}
+b{font-weight:500}.m{font-weight:300}
+.btn,.chip,.pill,.st button,nav button{font-weight:500;letter-spacing:.02em}
+.btn,nav button,.st button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.ic{flex:none}
+nav{box-shadow:0 0 32px rgba(150,92,255,.35)}nav button{border:1px solid transparent;font-size:13px}nav button.on{color:#fff;background:linear-gradient(135deg,rgba(180,138,255,.45),rgba(138,77,255,.22));border:1px solid rgba(197,174,255,.6);box-shadow:0 0 18px rgba(150,92,255,.5)}
+
+
+.rc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 16px;margin-bottom:8px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(10,8,22,.55));border:1px solid rgba(255,255,255,.08)}
+.rn{min-width:0}.rt{display:flex;align-items:center;gap:8px;font-weight:500;font-size:16px;letter-spacing:.01em}
+.rd{width:7px;height:7px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+.rn .m{font-size:12px;margin-top:2px;padding-left:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb{display:flex;gap:7px;flex:none}
+.rb button{width:40px;height:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .35s,border-color .35s,box-shadow .35s}
+.rb button:active{transform:scale(.88)}
+.rb button.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 28%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--pc) 45%,transparent)}
+/* ===== v2: minimal cards, hours planner, motion ===== */
+#app{position:relative;z-index:1}
+body::before,body::after{content:"";position:fixed;z-index:0;pointer-events:none;width:70vmax;height:70vmax;border-radius:50%}
+body::before{left:-30vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(150,92,255,.30),transparent);animation:drift1 22s ease-in-out infinite alternate}
+body::after{right:-35vmax;bottom:-35vmax;background:radial-gradient(closest-side,rgba(79,139,255,.20),transparent);animation:drift2 26s ease-in-out infinite alternate}
+.big,.tv,.sv,.cu{font-variant-numeric:tabular-nums}
+.list{display:block}
+.sub{display:grid;grid-template-columns:4px 1fr auto;column-gap:14px;align-items:center;padding:14px 16px;margin-bottom:8px;border-radius:20px;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(10,8,22,.55));border:1px solid rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.sub:hover{border-color:rgba(197,174,255,.35);box-shadow:0 8px 30px color-mix(in srgb,var(--gc) 28%,transparent)}
+.sub:active{transform:scale(.97)}
+.sd{grid-row:1/3;align-self:stretch;border-radius:4px;background:var(--gc);box-shadow:0 0 12px var(--gc)}
+.sn{font-weight:500;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm{font-size:12px;color:var(--m);letter-spacing:.02em}
+.sv{grid-row:1/3;grid-column:3;font:800 20px Archivo,sans-serif;font-stretch:125%;letter-spacing:-.3px}
+.sub .bar{grid-column:2/4;margin:10px 0 0;height:3px}
+.plan{padding:16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.tile{padding:12px 12px 10px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.tile .m{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.tv{font:800 32px/1.15 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.8px;color:#fff;margin:4px 0 2px}
+.tc{font-size:11.5px;color:var(--m);line-height:1.35}
+.semline{margin-top:12px;padding-top:12px;border-top:1px solid rgba(197,174,255,.16);font-size:13px}
+.semline b{color:#fff}
+.plan .bar{height:5px}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes title{from{opacity:0;letter-spacing:.16em;filter:blur(8px);transform:translateY(10px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.28}50%{transform:scale(1.6);opacity:.05}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes drift1{to{transform:translate(22vmax,16vmax) scale(1.2)}}
+@keyframes drift2{to{transform:translate(-20vmax,-14vmax) scale(1.15)}}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+@keyframes lab{from{opacity:0;max-width:0}to{opacity:1;max-width:90px}}
+
+#app>*,.list>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+#app>.list{animation:none}
+#app>h1{background:linear-gradient(100deg,#EFE6FF 30%,#B79BFF 50%,#EFE6FF 70%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:title 1s cubic-bezier(.2,.8,.2,1) both .12s,shimmer 8s linear 1.2s infinite}
+.bar i{transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both .3s}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.4,.1,.2,1) forwards .35s}
+.fa{animation:fade 1.4s ease both .6s}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite 1.8s}
+.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+.btn,.chip,.st button{transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .3s,box-shadow .3s,border-color .3s}
+.btn:active,.chip:active,.st button:active{transform:scale(.93)}
+nav button{transition:background .4s,box-shadow .4s,padding .4s,border-color .4s}
+nav button span{display:inline-block;overflow:hidden;white-space:nowrap;animation:lab .5s cubic-bezier(.2,.8,.2,1) both}
+#sh:not([hidden]){animation:fade .3s ease}
+#sh>div{animation:sheetUp .5s cubic-bezier(.2,.9,.2,1)}
+.cal div{transition:transform .2s,background .3s}.cal div:active{transform:scale(.9)}
+#app.still>*,#app.still .list>*,#app.still .bar i,#app.still .fa{animation:none}
+#app.still .draw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+#app.still>h1{animation:shimmer 8s linear infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}.draw{stroke-dasharray:none;stroke-dashoffset:0}}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="iv" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#B79BFF"/><stop offset="1" stop-color="#7B45FF"/></linearGradient><linearGradient id="ib" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#8FD0FF"/><stop offset="1" stop-color="#4A5DFF"/></linearGradient><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#9BFFC4"/><stop offset="1" stop-color="#1FA866"/></linearGradient><linearGradient id="ir" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#FF7A7A"/><stop offset="1" stop-color="#DC143C"/></linearGradient><linearGradient id="ia" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#FFE98A"/><stop offset="1" stop-color="#D99A2B"/></linearGradient><linearGradient id="ic" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#8CF3FF"/><stop offset="1" stop-color="#2F8DFF"/></linearGradient></defs></svg><div id="app"></div><nav id="nav"></nav><div id="sh" hidden></div>
+<script>
+const $=s=>document.querySelector(s),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],COL=['#965CFF','#DC143C','#5FD38D','#E0A94A','#4FB6E8','#2FD1C0','#C5AEFF'];
+const D=s=>new Date(s+'T00:00'),F=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return F(d)},TD=F(new Date());
+const uid=()=>Math.random().toString(36).slice(2,9),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S,V={tab:'home',date:TD,day:1,mon:TD.slice(0,7),rng:30};
+const def=()=>({subs:[],tt:[],rec:[],hol:[],gen:{},set:{req:75,target:85,start:TD,end:'',wd:[1,2,3,4,5]}});
+try{S=JSON.parse(localStorage.getItem('presen')||'null')}catch(e){}S=S||def();S.set.end=S.set.end||'';S.subs.forEach(x=>{if(x.color=='#E86FB0')x.color='#2FD1C0'});
+const save=()=>{try{localStorage.setItem('presen',JSON.stringify(S))}catch(e){}};
+const sub=id=>S.subs.find(x=>x.id==id)||{name:'(deleted)',color:'#777'},hol=d=>S.hol.find(h=>h.date==d);
+const eff=()=>S.set.end&&S.set.end<TD?S.set.end:TD;
+function ensure(d){if(S.gen[d]||d>eff()||d<S.set.start)return;S.gen[d]=1;if(hol(d)||!S.set.wd.includes(D(d).getDay()))return;
+ S.tt.filter(t=>t.day==D(d).getDay()).forEach(t=>S.rec.push({id:uid(),sid:t.sid,date:d,s:t.s,e:t.e,st:'N',note:''}))}
+function range(a,b){for(let d=a;d<=b;d=add(d,1))ensure(d)}
+function prep(){if(S.tt.length)range(S.set.start,add(eff(),-1))}
+range(S.set.start,eff());save();
+function stats(sid){let a=0,b=0;S.rec.forEach(r=>{if(sid&&r.sid!=sid)return;r.st=='P'&&a++;r.st=='A'&&b++});const c=a+b;return{a,b,c,p:c?a/c*100:null}}
+function flex(a,c,req){const p=c?a/c*100:null;const can=c&&p>=req?Math.max(0,Math.floor(a*100/req-c+1e-9)):0;const need=c==0||p>=req?0:(req>=100?Infinity:Math.ceil((req*c-100*a)/(100-req)-1e-9));return{can,need}}
+const col=(p,req)=>p==null?'#9290A3':p<req?'#DC143C':p>=req+10?'#5FD38D':'#965CFF',pc=p=>p==null?'–':p.toFixed(1)+'%';
+const ov=(a,b)=>a.s<b.e&&b.s<a.e;
+
+const dur=r=>{const p=x=>{const q=String(x).split(':');return +q[0]*60+ +q[1]};return Math.max(0,(p(r.e)-p(r.s))/60)};
+const hst=sid=>{let a=0,b=0;S.rec.forEach(r=>{if(sid&&r.sid!=sid)return;const h=dur(r);if(r.st=='P')a+=h;if(r.st=='A')b+=h});const c=a+b;return{a,b,c,p:c?a/c*100:null}};
+const hflex=(a,c,req)=>({can:c&&a*100>=req*c-1e-9?Math.max(0,Math.floor((a*100/req-c+1e-9)*2)/2):0,need:!c||a*100>=req*c-1e-9?0:req>=100?Infinity:Math.ceil(((req*c-100*a)/(100-req)-1e-9)*2)/2});
+const rem=sid=>{let R=0;S.rec.forEach(r=>{if(r.st=='N'&&(!sid||r.sid==sid))R+=dur(r)});if(S.set.end&&S.set.end>TD){for(let d=add(TD,1),n=0;d<=S.set.end&&n<400;d=add(d,1),n++){if(hol(d)||!S.set.wd.includes(D(d).getDay()))continue;S.tt.forEach(t=>{if(t.day==D(d).getDay()&&(!sid||t.sid==sid))R+=dur(t)})}}return R};
+const plan=(o,R,req)=>{const minA=Math.max(0,Math.ceil((req*(o.c+R)/100-o.a)*2-1e-9)/2);return{R,minA,skip:R-minA,best:o.c+R?(o.a+R)/(o.c+R)*100:null}};
+const fmt=(v,d,t,s)=>{let x=(+v).toFixed(d);if(t)x=x.replace(/\.0+$/,'');return x+(s||'')},fh=x=>isFinite(x)?fmt(x,1,1,'h'):'–';
+const cu=(k,v,d,t,s)=>'<span class="cu" data-k="'+k+'" data-v="'+v+'" data-d="'+d+'" data-t="'+t+'" data-s="'+(s||'')+'">'+fmt(v,d,t,s)+'</span>';
+const hh=(k,v)=>isFinite(v)?cu(k,v,1,1,'h'):'–',cp=(p,k)=>p==null?'–':cu(k,p,1,0,'%');
+const PV={};
+function countUp(still){const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;document.querySelectorAll('#app .cu').forEach(e=>{const k=e.dataset.k,to=+e.dataset.v,d=+e.dataset.d,t=+e.dataset.t,s=e.dataset.s,from=still&&PV[k]!=null?PV[k]:0;PV[k]=to;if(rm||from==to)return;const t0=performance.now(),du=900;(function f(n){const q=Math.min(1,(n-t0)/du),ez=q>=1?1:1-Math.pow(2,-10*q);e.textContent=fmt(from+(to-from)*ez,d,t,s);if(q<1)requestAnimationFrame(f)})(t0)})}
+const stg=()=>document.querySelectorAll('#app>*,#app .list>*').forEach((e,i)=>e.style.setProperty('--i',Math.min(i,14)));
+function semLine(P){if(!S.set.end||!P.R)return'';return P.skip<0?'Even attending every remaining hour ('+fh(P.R)+') only reaches <b>'+P.best.toFixed(1)+'%</b>.':'Rest of semester: attend at least <b>'+fh(P.minA)+'</b> of <b>'+fh(P.R)+'</b> left · you can miss up to <b>'+fh(P.skip)+'</b>.'}
+function hplan(){if(!S.subs.length)return'';const req=S.set.req,o=hst(),f=hflex(o.a,o.c,req),R=rem(),P=plan(o,R,req),ok=o.p==null||o.p>=req,g=ok?'#5FD38D':'#DC143C';
+ if(!o.c)return'<div class="card" style="--gc:#4FB6E8"><b>Keep '+req+'% · in hours</b><div class="m" style="margin-top:4px">Mark a few classes present or absent and your hour budget appears here.</div></div>';
+ let h='<div class="card plan" style="--gc:'+g+'"><div class="row sp"><b>Keep '+req+'% · in hours</b><span class="pill" style="--pc:'+g+'">'+(ok?'On track':'Recover')+'</span></div>'
+ +'<div class="tiles"><div class="tile"><div class="m">Can miss</div><div class="tv">'+hh('cm',f.can)+'</div><div class="tc">'+(ok?'hours in a row before you dip below '+req+'%':'get back above '+req+'% first')+'</div></div>'
+ +'<div class="tile"><div class="m">Must attend</div><div class="tv">'+hh('na',f.need)+'</div><div class="tc">'+(ok?'nothing needed, you’re above '+req+'%':'hours in a row to reach '+req+'%')+'</div></div></div>'
+ +'<div class="m" style="font-size:12px">Attended '+fh(o.a)+' of '+fh(o.c)+' hours · '+o.p.toFixed(1)+'% by hours</div>';
+ if(S.set.end&&P.R>0){h+='<div class="semline">'+semLine(P)+'<div class="bar"><i style="width:'+Math.min(100,Math.max(0,P.minA/P.R*100))+'%;background:linear-gradient(90deg,#965CFF,#C5AEFF)"></i></div><div class="m" style="font-size:11px">Bar = share of remaining hours you must attend. Assumes every class is held.</div></div>'}
+ else if(!S.set.end)h+='<div class="m" style="margin-top:8px;font-size:12px">Set a semester end date in Settings to see the plan for the rest of the term.</div>';
+ return h+'</div>'}
+function sheet(t,h,ok){const e=$('#sh');e.hidden=0;e.innerHTML='<div><h3 style="margin-top:0;font-size:18px">'+t+'</h3>'+h+(ok?'<div class="row" style="margin-top:6px"><button class="btn" id="ok">Save</button><button class="btn g" onclick="X()">Cancel</button></div>':'<button class="btn g" onclick="X()">Close</button>')+'</div>';if(ok)$('#ok').onclick=()=>{if(ok()!==false)X()}}
+const X=()=>{$('#sh').hidden=1;go()};
+const ask=(m,f)=>sheet('Are you sure?','<p>'+m+'</p>',()=>{f()});
+const fv=id=>$('#'+id).value;
+const GL={v:'#965CFF',b:'#4F8BFF',g:'#2FBF7A',r:'#DC143C',a:'#E0A94A',c:'#3AA7FF'};
+const IC={home:'<path @ d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/>',tt:'<rect @ x="3" y="4" width="18" height="16" rx="4"/><path d="M3 10h18M9 10v10"/>',ok:'<circle @ cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',cal:'<rect @ x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/>',an:'<path d="M5 20v-6M12 20V5M19 20v-9"/>',set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle @ cx="16" cy="7" r="2.5"/><circle @ cx="8" cy="17" r="2.5"/>',no:'<path d="M6 6l12 12M18 6L6 18"/>',cn:'<circle @ cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',pe:'<circle @ cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',pl:'<path d="M12 5v14M5 12h14"/>',dots:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>'};
+const ic=(n,g='v',s=20)=>'<svg class="ic" viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="url(#i'+g+')" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px '+GL[g]+')">'+IC[n].replace(/@/g,'fill="url(#i'+g+')" fill-opacity=".22"')+'</svg>';
+const subOpts=(v)=>S.subs.map(s=>'<option value="'+s.id+'"'+(s.id==v?' selected':'')+'>'+esc(s.name)+'</option>').join('');
+function go(){save();const K=[V.tab,V.date,V.day,V.mon,V.rng].join('|'),same=K==V._k,tabCh=V.tab!=V._t;V._k=K;V._t=V.tab;const T=[['home','home','Home','v'],['tt','tt','Timetable','b'],['att','ok','Attend','g'],['cal','cal','Calendar','c'],['an','an','Stats','v']];
+ if(tabCh||!$('#nav').innerHTML)$('#nav').innerHTML=T.map(t=>'<button class="'+(V.tab==t[0]?'on':'')+'" onclick="V.tab=\''+t[0]+'\';go()">'+ic(t[1],t[3],22)+(V.tab==t[0]?'<span>'+t[2]+'</span>':'')+'</button>').join('');
+ const A=$('#app');A.classList.toggle('still',same);A.innerHTML={home,tt,att,cal,an,set}[V.tab]();document.querySelectorAll('#app .btn').forEach(b=>{const n=b.firstChild;if(n&&n.nodeType==3&&n.data.startsWith('+ ')){n.data=n.data.slice(2);b.insertAdjacentHTML('afterbegin',ic('pl','v',16))}});stg();countUp(same);if(!same)scrollTo(0,0)}
+const head=(t)=>'<div class="row sp"><div><div style="font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:.3em;font-size:14px">PRESEN</div><div class="m" style="letter-spacing:.2em;font-size:10px;text-transform:uppercase">Your Attendance. Your Control.</div></div><button class="chip" onclick="V.tab=\'set\';go()">'+ic('set','v',20)+'</button></div><h1>'+t+'</h1>';
+function recRow(r,full){const s=sub(r.sid),B=[['P','ok','g','#5FD38D','Present'],['A','no','r','#DC143C','Absent'],['C','cn','a','#E0A94A','Cancel']];
+ return '<div class="rc"><div class="rn"><div class="rt"><i class="rd" style="background:'+s.color+'"></i>'+esc(s.name)+'</div><div class="m">'+r.s+' – '+r.e+(r.x?' · extra':'')+(r.note?' · '+esc(r.note):'')+'</div></div><div class="rb">'+B.map(b=>'<button title="'+b[4]+'" aria-label="'+b[4]+'" class="'+(r.st==b[0]?'on'+(V.pop==r.id?' pop':''):'')+'" style="--pc:'+b[3]+'" onclick="mk(\''+r.id+'\',\''+b[0]+'\')">'+ic(b[1],b[2],18)+'</button>').join('')+(full?'<button title="Edit" aria-label="Edit" style="--pc:#8d8aa8" onclick="er(\''+r.id+'\')">'+ic('dots','v',18)+'</button>':'')+'</div></div>'}
+function mk(id,st){const r=S.rec.find(x=>x.id==id);r.st=r.st==st?'N':st;r.hc=0;V.pop=id;go();V.pop=null}
+function home(){const o=stats(),req=S.set.req,pend=S.rec.filter(r=>r.st=='N'&&r.date<=TD).length,td=S.rec.filter(r=>r.date==TD).sort((a,b)=>a.s>b.s?1:-1);
+ let h=head('Hi there,<br>you’re in control.');
+ h+='<div class="card" style="text-align:center;padding:22px 14px 24px;--gc:'+col(o.p,req)+'"><div class="m">Overall attendance</div><div class="big" style="font-size:46px;letter-spacing:-1px">'+cp(o.p,'ov')+'</div><span class="pill" style="--pc:'+col(o.p,req)+'">'+(o.p==null?'No data yet':o.p>=req?'✓ Above '+req+'% requirement':'⚠ Below '+req+'% requirement')+'</span><div class="bar"><i style="width:'+(o.p||0)+'%;background:linear-gradient(90deg,#965CFF,#DC143C)"></i></div><div class="row sp m"><span>Conducted '+o.c+'</span><span>Attended '+o.a+'</span><span>Missed '+o.b+'</span><span>Pending '+pend+'</span></div><div class="m" style="margin-top:6px">Requirement '+req+'%</div></div>';
+ h+=semCard();h+=hplan();
+ if(!S.subs.length)return h+'<div class="card">Start by adding your subjects, then build your weekly timetable.<br><br><button class="btn" onclick="addSub()">+ Add subject</button></div>';
+ h+='<h3>Subjects</h3><div class="grid">'+S.subs.map(s=>{const k=stats(s.id),f=flex(k.a,k.c,req);return'<div class="card" style="margin:0;--gc:'+s.color+'" onclick="detail(\''+s.id+'\')"><b style="color:'+s.color+'">'+esc(s.name)+'</b><div style="font-size:24px;color:'+col(k.p,req)+'">'+pc(k.p)+'</div><div class="bar"><i style="width:'+(k.p||0)+'%;background:'+col(k.p,req)+'"></i></div><div class="m">✓'+k.a+' ✗'+k.b+' / '+k.c+'<br>'+(k.c?(k.p<req?'Need '+f.need+' in a row':'Can miss '+f.can):'No classes yet')+'</div></div>'}).join('')+'</div>';
+ h+='<h3>Today · '+DN[D(TD).getDay()]+(hol(TD)?' · '+esc(hol(TD).name):'')+'</h3>'+(td.length?td.map(r=>recRow(r)).join(''):'<div class="card m">No classes today.</div>');
+ return h+'<h3>Attendance trend</h3><div class="chips">'+[[7,'Daily'],[30,'Weekly'],[365,'Monthly']].map(x=>'<button class="chip '+(V.rng==x[0]?'on':'')+'" onclick="V.rng='+x[0]+';go()">'+x[1]+'</button>').join('')+'</div><div class="card">'+chart()+'</div>'}
+function chart(){let a=0,c=0;const by={};S.rec.filter(r=>r.st=='P'||r.st=='A').sort((x,y)=>x.date>y.date?1:-1).forEach(r=>{r.st=='P'&&a++;c++;by[r.date]=a/c*100});
+ const lim=add(TD,-V.rng),pts=Object.entries(by).filter(e=>e[0]>=lim);if(pts.length<2)return'<div class="m">Mark attendance on at least two days to see your trend.</div>';
+ const vals=pts.map(p=>p[1]),req=S.set.req;let lo=Math.max(0,Math.floor(Math.min(...vals,req)-5)),hi=Math.min(100,Math.ceil(Math.max(...vals,req)+5));if(hi-lo<20){lo=Math.max(0,hi-20);hi=lo+20}
+ const W=320,H=190,L=12,R=44,T=20,B=28,x=i=>L+i*(W-L-R)/(pts.length-1),y=p=>H-B-(p-lo)*(H-B-T)/(hi-lo),last=pts.length-1,lx=x(last),ly=y(vals[last]);
+ let d='M'+x(0)+' '+y(vals[0]);for(let i=1;i<pts.length;i++){const mx=(x(i-1)+x(i))/2;d+=' C'+mx+' '+y(vals[i-1])+' '+mx+' '+y(vals[i])+' '+x(i)+' '+y(vals[i])}
+ const dl=vals[last]-vals[0],up=dl>=0,mid=Math.round((lo+hi)/2),step=Math.ceil(pts.length/60);
+ const grid=[lo,mid,hi].map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#9D8BFF" stroke-opacity=".12"/><text x="'+(W-R+6)+'" y="'+(y(v)+3)+'" fill="#9290A3" font-size="9">'+v+'%</text>').join('')+[0,1,2,3,4,5,6].map(i=>'<line x1="'+(L+i*(W-L-R)/6)+'" x2="'+(L+i*(W-L-R)/6)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#9D8BFF" stroke-opacity=".07"/>').join('');
+ const rl=req>=lo&&req<=hi?'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(req)+'" y2="'+y(req)+'" stroke="#DC143C" stroke-dasharray="3 4" stroke-opacity=".7"/><text x="'+(W-R+6)+'" y="'+(y(req)-4)+'" fill="#DC143C" font-size="8">req</text>':'';
+ return'<div class="row sp" style="align-items:flex-start"><div><div class="m">Attendance trend</div><div class="big" style="font-size:38px;letter-spacing:-1px">'+vals[last].toFixed(1)+'%</div></div><span class="pill" style="--pc:'+(up?'#5FD38D':'#DC143C')+'">'+(up?'↑ ':'↓ ')+Math.abs(dl).toFixed(1)+' pts this period</span></div>'
+ +'<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="margin-top:6px"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#6E4DFF"/><stop offset=".6" stop-color="#B79BFF"/><stop offset="1" stop-color="#EDE4FF"/></linearGradient><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#965CFF" stop-opacity=".5"/><stop offset="1" stop-color="#965CFF" stop-opacity="0"/></linearGradient><linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5AEFF" stop-opacity=".7"/><stop offset="1" stop-color="#C5AEFF" stop-opacity="0"/></linearGradient></defs>'
+ +grid+rl+'<path class="fa" d="'+d+' L'+lx+' '+(H-B)+' L'+x(0)+' '+(H-B)+'Z" fill="url(#cf)"/><line x1="'+lx+'" x2="'+lx+'" y1="'+ly+'" y2="'+(H-B)+'" stroke="url(#cv)" stroke-width="1.5"/>'
+ +'<path class="draw" pathLength="1" d="'+d+'" fill="none" stroke="#965CFF" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" style="filter:blur(6px)"/><path class="draw" pathLength="1" d="'+d+'" fill="none" stroke="url(#cg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #965CFF)"/>'
+ +pts.map((p,i)=>i%step?'':'<circle cx="'+x(i)+'" cy="'+y(p[1])+'" r="6" fill="#fff" fill-opacity=".01"><title>'+p[0]+': '+p[1].toFixed(1)+'%</title></circle>').join('')
+ +'<circle class="pulse" cx="'+lx+'" cy="'+ly+'" r="13" fill="#965CFF" opacity=".28"/><circle cx="'+lx+'" cy="'+ly+'" r="7" fill="#965CFF" opacity=".55"/><circle cx="'+lx+'" cy="'+ly+'" r="4.5" fill="#fff"/>'
+ +'<text x="'+L+'" y="'+(H-8)+'" fill="#9290A3" font-size="9">'+pts[0][0].slice(5)+'</text><text x="'+((L+W-R)/2)+'" y="'+(H-8)+'" fill="#9290A3" font-size="9" text-anchor="middle">'+pts[Math.floor(last/2)][0].slice(5)+'</text><text x="'+(W-R)+'" y="'+(H-8)+'" fill="#9290A3" font-size="9" text-anchor="end">'+pts[last][0].slice(5)+'</text></svg><div class="m">Tap a point for details · dashed line = requirement</div>'}
+function semCard(){if(!S.set.end)return'';const t=Math.max(1,(D(S.set.end)-D(S.set.start))/864e5),dn=Math.min(100,Math.max(0,(D(TD)-D(S.set.start))/864e5/t*100)),left=Math.round((D(S.set.end)-D(TD))/864e5);return'<div class="card" style="--gc:#4FB6E8"><div class="row sp"><b>Semester</b><span class="m">'+(left>0?left+' days left':left==0?'Ends today':'Ended')+'</span></div><div class="bar"><i style="width:'+dn+'%;background:linear-gradient(90deg,#965CFF,#C5AEFF)"></i></div><div class="m">'+S.set.start+' → '+S.set.end+'</div></div>'}
+function detail(id){const s=sub(id),k=stats(id),h=hst(id),req=S.set.req,f=hflex(h.a,h.c,req),t=hflex(h.a,h.c,S.set.target),R=rem(id),P=plan(h,R,req),ok=h.p==null||h.p>=req;
+ sheet(esc(s.name),'<p>Classes: conducted <b>'+k.c+'</b> · attended <b>'+k.a+'</b> · absent <b>'+k.b+'</b><br>Hours: attended <b>'+fh(h.a)+'</b> of <b>'+fh(h.c)+'</b> · <b>'+pc(h.p)+'</b> (required '+req+'%)</p><div class="tiles"><div class="tile"><div class="m">Can miss</div><div class="tv">'+fh(f.can)+'</div><div class="tc">hours in a row</div></div><div class="tile"><div class="m">Must attend</div><div class="tv">'+fh(f.need)+'</div><div class="tc">hours in a row to reach '+req+'%</div></div></div>'+(semLine(P)?'<p>'+semLine(P)+'</p>':'')+'<p class="m">Hours for '+S.set.target+'% target: <b>'+(t.need==Infinity?'impossible':fh(t.need))+'</b></p>'+(h.c&&ok&&f.can==0?'<p style="color:#E0A94A">⚠ Missing even one more hour puts you below requirement.</p>':'')+(h.c&&!ok?'<p style="color:#DC143C">⚠ Below requirement.</p>':'')+'<p class="m">Pending and cancelled classes are excluded.</p>')}
+function tt(){let h=head('Weekly timetable');if(!S.subs.length)return h+'<div class="card">Add a subject first.<br><br><button class="btn" onclick="addSub()">+ Add subject</button></div>';
+ const sl=S.tt.filter(t=>t.day==V.day).sort((a,b)=>a.s>b.s?1:-1);
+ h+='<div class="chips">'+[1,2,3,4,5,6,0].map(d=>'<button class="chip '+(V.day==d?'on':'')+'" onclick="V.day='+d+';go()">'+DN[d]+'</button>').join('')+'</div>';
+ h+=sl.map(t=>{const w=sl.some(o=>o!=t&&ov(o,t));return'<div class="card row sp"><div><b style="color:'+sub(t.sid).color+'">● </b><b>'+esc(sub(t.sid).name)+'</b><div class="m">'+t.s+' – '+t.e+(w?' <span style="color:#E0A94A">⚠ overlaps</span>':'')+'</div></div><div class="row"><button class="btn g s" onclick="slot(\''+t.id+'\')">Edit</button><button class="btn g s" onclick="delSlot(\''+t.id+'\')">'+ic('no','r',16)+'</button></div></div>'}).join('')||'<div class="card m">No classes on '+DN[V.day]+'.</div>';
+ return h+'<div class="row"><button class="btn" onclick="slot()">+ Class</button><button class="btn g" onclick="copyDay()">Copy day</button><button class="btn g" onclick="addSub()">+ Subject</button></div><p class="m">Changes apply to future dates only. Past records are never modified.</p>'}
+function slot(id){const t=S.tt.find(x=>x.id==id)||{day:V.day,sid:S.subs[0].id,s:'09:00',e:'10:00'};
+ sheet(id?'Edit class':'Add class (every '+DN[t.day]+')','<label class="m">Subject</label><select id="a">'+subOpts(t.sid)+'</select><label class="m">Start</label><input id="b" type="time" value="'+t.s+'"><label class="m">End</label><input id="c" type="time" value="'+t.e+'">',()=>{if(!fv('b')||fv('c')<=fv('b')){alert0('End must be after start.');return false}
+  prep();const n={...t,sid:fv('a'),s:fv('b'),e:fv('c')};if(id)Object.assign(S.tt.find(x=>x.id==id),n);else{if(S.tt.some(x=>x.day==n.day&&x.sid==n.sid&&x.s==n.s))return alert0('Duplicate class.'),false;n.id=uid();S.tt.push(n)}})}
+function alert0(m){let e=$('#err');if(!e){$('#sh>div').insertAdjacentHTML('afterbegin','<div id="err" style="color:#DC143C;margin-bottom:8px"></div>');e=$('#err')}e.textContent=m}
+function delSlot(id){ask('Remove this class from the weekly timetable? Past attendance stays.',()=>{prep();S.tt=S.tt.filter(t=>t.id!=id)})}
+function copyDay(){sheet('Copy '+DN[V.day]+' to…','<select id="a">'+[0,1,2,3,4,5,6].filter(d=>d!=V.day).map(d=>'<option value="'+d+'">'+DN[d]+'</option>').join('')+'</select><p class="m">Replaces that day’s existing classes (future dates only).</p>',()=>{prep();const to=+fv('a'),src=S.tt.filter(t=>t.day==V.day);S.tt=S.tt.filter(t=>t.day!=to).concat(src.map(t=>({...t,id:uid(),day:to})))})}
+function addSub(){sheet('Add subject','<input id="a" placeholder="Subject name"><input id="b" placeholder="Code (optional)">',()=>{const n=fv('a').trim();if(!n)return alert0('Enter a name.'),false;if(S.subs.some(s=>s.name.toLowerCase()==n.toLowerCase()))return alert0('Subject already exists.'),false;S.subs.push({id:uid(),name:n,code:fv('b'),color:COL[S.subs.length%COL.length]})})}
+function att(){const d=V.date;ensure(d);let h=head('Daily attendance');
+ h+='<div class="row sp"><button class="chip" onclick="V.date=add(V.date,-1);go()">'+ic('l','v',18)+'</button><b>'+DN[D(d).getDay()]+', '+d+'</b><button class="chip" onclick="V.date=add(V.date,1);go()">'+ic('r','v',18)+'</button></div><br>';
+ const hh=hol(d);if(hh)h+='<div class="card" style="border-color:#E0A94A">Holiday: '+esc(hh.name)+(hh.half?' (half-day)':'')+'</div>';
+ let L=S.rec.filter(r=>r.date==d).sort((a,b)=>a.s>b.s?1:-1);
+ if(d>TD){const v=hh||!S.set.wd.includes(D(d).getDay())?[]:S.tt.filter(t=>t.day==D(d).getDay());h+='<div class="m">Upcoming — scheduled classes (attendance opens on the day):</div>'+v.map(t=>'<div class="card">'+esc(sub(t.sid).name)+' <span class="m">'+t.s+'–'+t.e+'</span></div>').join('')}
+ else h+=(L.length?L.map(r=>recRow(r,1)).join(''):'<div class="card m">No classes on this date.</div>');
+ return h+'<div class="row"><button class="btn" onclick="addRec()">+ Extra class</button>'+(hh?'':'<button class="btn g" onclick="holForm(\''+d+'\')">Mark holiday</button>')+'</div>'}
+function addRec(){if(!S.subs.length)return addSub();sheet('Add class','<select id="a">'+subOpts()+'</select><input id="d" type="date" value="'+V.date+'"><input id="b" type="time" value="09:00"><input id="c" type="time" value="10:00"><select id="s"><option value="N">Pending</option><option value="P">Present</option><option value="A">Absent</option><option value="C">Cancelled</option></select><input id="n" placeholder="Notes (optional)">',()=>{if(fv('c')<=fv('b'))return alert0('End must be after start.'),false;ensure(fv('d'));S.rec.push({id:uid(),sid:fv('a'),date:fv('d'),s:fv('b'),e:fv('c'),st:fv('s'),note:fv('n'),x:1})})}
+function er(id){const r=S.rec.find(x=>x.id==id);sheet('Edit class','<label class="m">Subject (this date only)</label><select id="a">'+subOpts(r.sid)+'</select><input id="b" type="time" value="'+r.s+'"><input id="c" type="time" value="'+r.e+'"><input id="n" value="'+esc(r.note)+'" placeholder="Notes"><button class="btn g" style="color:#DC143C" onclick="delRec(\''+id+'\')">Delete record</button><br><br>',()=>{if(fv('c')<=fv('b'))return alert0('End must be after start.'),false;Object.assign(r,{sid:fv('a'),s:fv('b'),e:fv('c'),note:fv('n')})})}
+function delRec(id){ask('Permanently delete this attendance record?',()=>{S.rec=S.rec.filter(r=>r.id!=id)})}
+function holForm(d){sheet('Add holiday','<input id="n" placeholder="Holiday name"><label class="m">From</label><input id="a" type="date" value="'+d+'"><label class="m">To</label><input id="b" type="date" value="'+d+'"><label class="m"><input id="h" type="checkbox" style="width:auto"> Half-day</label><p class="m">Pending classes on these dates become Cancelled. Marked ones are kept.</p>',()=>{const a=fv('a'),b=fv('b');if(b<a)return alert0('Check dates.'),false;for(let x=a;x<=b;x=add(x,1)){if(hol(x))continue;ensure(x);S.hol.push({id:uid(),date:x,name:fv('n')||'Holiday',half:$('#h').checked});S.rec.filter(r=>r.date==x&&r.st=='N').forEach(r=>{r.st='C';r.hc=1})}})}
+function delHol(id){const h=S.hol.find(x=>x.id==id);S.hol=S.hol.filter(x=>x.id!=id);S.rec.filter(r=>r.date==h.date&&r.hc).forEach(r=>{r.st='N';r.hc=0});go()}
+function cal(){const [y,m]=V.mon.split('-').map(Number),first=new Date(y,m-1,1),n=new Date(y,m,0).getDate();range(S.set.start,eff());
+ let h=head('Calendar')+'<div class="row sp"><button class="chip" onclick="V.mon=F(new Date('+y+','+(m-2)+',1)).slice(0,7);go()">'+ic('l','v',18)+'</button><b>'+first.toLocaleString('en',{month:'long'})+' '+y+'</b><button class="chip" onclick="V.mon=F(new Date('+y+','+m+',1)).slice(0,7);go()">'+ic('r','v',18)+'</button></div><br><div class="card"><div class="cal">'+DN.map(d=>'<div class="h">'+d[0]+'</div>').join('')+'<div class="h"></div>'.repeat(first.getDay());
+ for(let i=1;i<=n;i++){const d=V.mon+'-'+String(i).padStart(2,'0'),R=S.rec.filter(r=>r.date==d),dots=['P','A','C','N'].map(s=>R.some(r=>r.st==s)?'<span class="dot" style="background:'+{P:'#5FD38D',A:'#DC143C',C:'#E0A94A',N:'#C5AEFF'}[s]+'"></span>':'').join('')+(R.some(r=>r.x)?'<span class="dot" style="background:#4FB6E8"></span>':'');
+  h+='<div class="'+(d==TD?'today':'')+'" style="'+(hol(d)?'background:rgba(224,169,74,.15)':'background:rgba(255,255,255,.04)')+'" onclick="V.date=\''+d+'\';V.tab=\'att\';go()">'+i+'<br>'+dots+'</div>'}
+ h+='</div><p class="m"><span class="dot" style="background:#5FD38D"></span>Present <span class="dot" style="background:#DC143C"></span>Absent <span class="dot" style="background:#E0A94A"></span>Cancelled <span class="dot" style="background:#C5AEFF"></span>Pending <span class="dot" style="background:#4FB6E8"></span>Extra · tinted = holiday</p></div>';
+ h+='<div class="row sp"><h3>Holidays</h3><button class="btn s" onclick="holForm(TD)">+ Add</button></div>'+(S.hol.sort((a,b)=>a.date>b.date?1:-1).map(x=>'<div class="card row sp"><span>'+x.date+' · '+esc(x.name)+(x.half?' (half)':'')+'</span><button class="btn g s" onclick="delHol(\''+x.id+'\')">Remove</button></div>').join('')||'<div class="m">No holidays added.</div>');return h}
+function an(){const o=stats(),req=S.set.req,cnt={P:0,A:0,N:0,C:0};S.rec.forEach(r=>cnt[r.st]++);const tot=S.rec.length||1;
+ let h=head('Analytics')+'<div class="card"><b>Distribution</b><div class="bar" style="height:12px;display:flex">'+[['P','#5FD38D'],['A','#DC143C'],['N','#C5AEFF'],['C','#E0A94A']].map(x=>'<i style="width:'+cnt[x[0]]/tot*100+'%;background:'+x[1]+'"></i>').join('')+'</div><div class="m">Present '+cnt.P+' · Absent '+cnt.A+' · Pending '+cnt.N+' · Cancelled '+cnt.C+'</div></div><div class="card"><b>Trend</b>'+chart()+'</div><h3>Subject comparison</h3>';
+ h+=S.subs.map(s=>{const k=stats(s.id),f=flex(k.a,k.c,req),t=flex(k.a,k.c,S.set.target);return'<div class="card" style="--gc:'+s.color+'"><div class="row sp"><b style="color:'+s.color+'">'+esc(s.name)+'</b><b style="color:'+col(k.p,req)+'">'+pc(k.p)+'</b></div><div class="bar"><i style="width:'+(k.p||0)+'%;background:'+col(k.p,req)+'"></i><u style="position:absolute;left:'+req+'%;top:0;bottom:0;width:2px;background:#fff"></u></div><div class="m">Conducted '+k.c+' · Attended '+k.a+' · Absent '+k.b+'<br>Can miss '+f.can+' · Need '+(t.need==Infinity?'–':t.need)+' in a row for '+S.set.target+'%</div></div>'}).join('')||'<div class="m">No subjects yet.</div>';
+ const wk={};S.rec.filter(r=>r.st=='P'||r.st=='A').forEach(r=>{const k=r.date.slice(0,7);wk[k]=wk[k]||[0,0];wk[k][0]+=r.st=='P';wk[k][1]++});
+ return h+'<h3>Monthly</h3>'+(Object.keys(wk).sort().map(k=>'<div class="card row sp"><span>'+k+'</span><b>'+(wk[k][0]/wk[k][1]*100).toFixed(1)+'%</b><span class="m">'+wk[k][0]+'/'+wk[k][1]+'</span></div>').join('')||'<div class="m">No marked classes yet.</div>')}
+function set(){let h=head('Settings');
+ h+='<div class="card"><label class="m">Required attendance %</label><input type="number" min="1" max="100" value="'+S.set.req+'" onchange="S.set.req=Math.min(100,Math.max(1,+this.value||75));save()"><label class="m">Target % (for “classes needed”)</label><input type="number" min="1" max="100" value="'+S.set.target+'" onchange="S.set.target=Math.min(100,Math.max(1,+this.value||85));save()"><label class="m">Semester start</label><input type="date" value="'+S.set.start+'" onchange="S.set.start=this.value||TD;range(S.set.start,eff());save()"><label class="m">Semester end</label><input type="date" value="'+(S.set.end||'')+'" min="'+S.set.start+'" onchange="S.set.end=this.value&&this.value>=S.set.start?this.value:\'\';go()"><div class="m" style="margin:-6px 0 10px">No classes are created after this date.</div><div class="m">Working days</div><div class="chips">'+[1,2,3,4,5,6,0].map(d=>'<button class="chip '+(S.set.wd.includes(d)?'on':'')+'" onclick="S.set.wd=S.set.wd.includes('+d+')?S.set.wd.filter(x=>x!='+d+'):S.set.wd.concat('+d+');go()">'+DN[d]+'</button>').join('')+'</div></div>';
+ h+='<div class="row sp"><h3>Subjects</h3><button class="btn s" onclick="addSub()">+ Add</button></div>'+S.subs.map(s=>'<div class="card row sp"><span style="color:'+s.color+'">● '+esc(s.name)+'</span><button class="btn g s" onclick="ask(\'Delete '+esc(s.name).replace(/\'/g,'')+' and all its timetable slots and attendance records?\',()=>{S.subs=S.subs.filter(x=>x.id!=\''+s.id+'\');S.tt=S.tt.filter(x=>x.sid!=\''+s.id+'\');S.rec=S.rec.filter(x=>x.sid!=\''+s.id+'\')})">Delete</button></div>').join('');
+ return h+'<h3>Data</h3><div class="row"><button class="btn g" onclick="ex(\'json\')">Export JSON</button><button class="btn g" onclick="ex(\'csv\')">Export CSV</button><button class="btn g" onclick="imp()">Import</button></div><br><button class="btn g" style="color:#DC143C" onclick="ask(\'Erase ALL data? This cannot be undone.\',()=>{S=def();V.tab=\'home\'})">Reset app</button><p class="m">Data is stored on this device (local mode).</p>'}
+function ex(f){const t=f=='json'?JSON.stringify(S,null,1):'date,subject,start,end,status,notes\n'+S.rec.map(r=>[r.date,sub(r.sid).name,r.s,r.e,{P:'Present',A:'Absent',C:'Cancelled',N:'Pending'}[r.st],r.note].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');sheet('Export '+f.toUpperCase(),'<textarea rows="10" readonly onclick="this.select()">'+esc(t)+'</textarea><p class="m">Tap to select, then copy and save it.</p>')}
+function imp(){sheet('Import / restore JSON','<textarea id="t" rows="8" placeholder="Paste exported JSON"></textarea><p class="m">Replaces current data.</p>',()=>{try{const j=JSON.parse(fv('t'));if(!j.subs||!j.rec||!j.set)throw 0;S=j}catch(e){return alert0('Invalid backup.'),false}})}
+go();
+</script><script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(e){console.warn('SW registration failed',e)})})}
+</script>
+</body></html>
